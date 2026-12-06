@@ -47,7 +47,7 @@ export const textToPaths = (options = {}, text) => {
 
   if (!font) throw new Error("font is a required option")
 
-  let baseline = 0;
+  let baseline = 0
   if (centerOption[1] !== false) {
     // Center based on font cap height
     const capHeight = (getCapHeight(font) * fontSize) / font.unitsPerEm
@@ -79,15 +79,15 @@ export const textToPaths = (options = {}, text) => {
 }
 
 const getCapHeight = (font) => {
-  const os2CapHeight = font.tables?.os2?.sCapHeight;
-  if (Number.isFinite(os2CapHeight)) return os2CapHeight;
+  const os2CapHeight = font.tables?.os2?.sCapHeight
+  if (Number.isFinite(os2CapHeight)) return os2CapHeight
 
   // fallback: measure uppercase H
-  const glyph = font.charToGlyph("H");
-  if (glyph && Number.isFinite(glyph.yMax)) return glyph.yMax;
+  const glyph = font.charToGlyph("H")
+  if (glyph && Number.isFinite(glyph.yMax)) return glyph.yMax
 
   // last fallback
-  return font.ascender;
+  return font.ascender
 }
 
 const interpretCommands = (options, commands) => {
@@ -195,9 +195,9 @@ const interpretCommands = (options, commands) => {
   }
   // Some fonts omit the trailing Z on the last subpath
   if (path) {
-    if (forceClose) path = path2.close(path);
-    if (pathcolor) colorize(pathcolor, path);
-    paths.push(path);
+    if (forceClose) path = path2.close(path)
+    if (pathcolor) colorize(pathcolor, path)
+    paths.push(path)
   }
   return paths
 }
