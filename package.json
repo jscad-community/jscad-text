@@ -1,6 +1,6 @@
 {
   "name": "jscad-text",
-  "version": "4.0.0",
+  "version": "4.0.2",
   "description": "JSCAD module to convert text to 2D paths, using TTF (and other) fonts",
   "repository": {
     "type": "git",
@@ -25,7 +25,7 @@
   "author": "z3dev",
   "license": "MIT",
   "dependencies": {
-    "@jscad/modeling": "3.0.6-alpha.0",
+    "@jscad/modeling": "3.0.8-alpha.0",
     "opentype.js": "^2.0.0"
   },
   "devDependencies": {

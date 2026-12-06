@@ -1,5 +1,7 @@
 import { loadFontFromData } from './loadFont.js'
 
+const READABLE_TYPES = new Set(['basic', 'cors', 'default'])
+
 /**
  * Load the font from a website using the given URL.
  *
@@ -12,19 +14,25 @@ import { loadFontFromData } from './loadFont.js'
  *
  * @example
  * // see the examples for additional information
- * const fontUrl = "http://72.62.112.88/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
+ * const fontUrl = "https://72.62.112.88/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
  * const font = await loadWebFont(fontUrl, fetchFunc)
  */
 export const loadWebFont = async (fontUrl, fetch) => {
   // fetch the font (raw data)
   const response = await fetch(fontUrl)
-  // console.log(response)
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} (${response.statusText}) when fetching font: ${fontUrl}`)
+  }
+
+  if (response.type && !READABLE_TYPES.has(response.type)) {
+    throw new Error(`Unreadable response type "${response.type}" for font: ${fontUrl}`)
+  }
+
   const fontData = await response.arrayBuffer()
-  // console.log(fontData)
 
   // convert the data received to FONT information
   const font = loadFontFromData(fontData)
-  //console.log(font)
 
   return font
 }

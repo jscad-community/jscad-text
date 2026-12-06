@@ -2,8 +2,8 @@ import { loadFontFromData } from './loadFont.js'
 
 // Google Fonts information
 // See https://developers.google.com/fonts/
-const apiKey = 'AIzaSyAOES8EmKhuJEnsn9kS1XKBpxxp-TgN8Jc';
-const apiUrl = `https://www.googleapis.com/webfonts/v1/webfonts?key=${apiKey}`;
+const apiKey = 'AIzaSyAOES8EmKhuJEnsn9kS1XKBpxxp-TgN8Jc'
+const apiUrl = `https://www.googleapis.com/webfonts/v1/webfonts?key=${apiKey}`
 
 /*
  * Select a font and a variant from the given font list.
@@ -19,7 +19,7 @@ const selectFont = (choice, variant, fontList) => {
   const fontUrl = files[variant]
   if (!fontUrl) {
     console.table(files)
-    throw new ReferenceError(`Variant not found; ${variant}`)
+    throw new ReferenceError(`Variant not found: ${variant}`)
   }
   //console.log('font url', fontUrl)
   return fontUrl

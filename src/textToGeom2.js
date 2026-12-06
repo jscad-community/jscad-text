@@ -1,5 +1,6 @@
 import { geom2, path2 } from "@jscad/modeling"
 import { textToPaths } from "./textToPaths.js"
+
 /**
  * Convert the given text to a geom2 object using the given options.
  *
@@ -24,36 +25,35 @@ import { textToPaths } from "./textToPaths.js"
  * let paths = textToGeom2({font, fontSize: 96, segments: 72}, 'JSCAD is awesome!!!')
  */
 export const textToGeom2 = (options = {}, text) => {
-  const { font, fontSize, fontOptions, center = [true, true], segments } = options;
-  const paths = textToPaths({ font, fontSize, fontOptions, center, segments, forceClose: true }, text);
-  return pathsToGeom2(paths);
-};
+  const { font, fontSize, fontOptions, center = [true, true], segments } = options
+  const paths = textToPaths({ font, fontSize, fontOptions, center, segments, forceClose: true }, text)
+  return pathsToGeom2(paths)
+}
 
 // Shoelace formula: positive = CCW, negative = CW (in Y-up space)
 const signedArea = (points) => {
-  let area = 0;
+  let area = 0
   for (let i = 0; i < points.length; i++) {
-    const j = (i + 1) % points.length;
-    area += points[i][0] * points[j][1];
-    area -= points[j][0] * points[i][1];
+    const j = (i + 1) % points.length
+    area += points[i][0] * points[j][1]
+    area -= points[j][0] * points[i][1]
   }
-  return area / 2;
-};
+  return area / 2
+}
 
 // Convert path2 array to a single geom2 that correctly models holes.
-// TrueType fonts after the Y-flip produce CW outer contours (negative area);
+// TrueType fonts after the Y-flip produce CW outer contours (negative area)
 // JSCAD Geom2 expects CCW outers and CW holes, so we detect the convention
 // from the largest path and reverse all paths if needed.
 const pathsToGeom2 = (paths) => {
-  const outlines = paths.map((p) => path2.toPoints(p));
-  const areas = outlines.map(signedArea);
-  const maxAbsIdx = areas.reduce((mi, a, i) =>
-    Math.abs(a) > Math.abs(areas[mi]) ? i : mi, 0);
-  const shouldReverse = areas[maxAbsIdx] < 0;
+  const outlines = paths.map((p) => path2.toPoints(p))
+  const areas = outlines.map(signedArea)
+  const maxAbsIdx = areas.reduce((mi, a, i) => Math.abs(a) > Math.abs(areas[mi]) ? i : mi, 0)
+  const shouldReverse = areas[maxAbsIdx] < 0
 
   const allSides = outlines.flatMap((points) => {
-    const pts = shouldReverse ? [...points].reverse() : points;
-    return pts.map((p, i) => [p, pts[(i + 1) % pts.length]]);
-  });
-  return geom2.create(allSides);
-};
+    const pts = shouldReverse ? [...points].reverse() : points
+    return pts.map((p, i) => [p, pts[(i + 1) % pts.length]])
+  })
+  return geom2.create(allSides)
+}

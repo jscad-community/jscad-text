@@ -1,12 +1,12 @@
 import { loadWebFont, textToPaths } from '../src/index.js'
 
-const fontFileUrl = "http://72.62.112.88/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
+const fontFileUrl = "https://openjscad.xyz/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
 
 export const main = async () => {
   // determine which version of fetch to use
-  const fetchFunc = typeof fetch === 'function' ? fetch : (await import('node-fetch')).default;
+  const fetchFunc = typeof fetch === 'function' ? fetch : (await import('node-fetch')).default
 
-  // load the font from Google
+  // load the font directly from the website
   const font = await loadWebFont(fontFileUrl, fetchFunc)
 
   // use the font to convert text to outline paths

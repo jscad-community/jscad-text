@@ -68,7 +68,7 @@ test("textToPaths (google)", async (t) => {
 })
 
 test("textToPaths (web)", async (t) => {
-  const fontFileUrl = "http://72.62.112.88/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
+  const fontFileUrl = "https://openjscad.xyz/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
 
   const font = await loadWebFont(fontFileUrl, fetch)
 
