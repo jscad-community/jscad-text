@@ -12,12 +12,12 @@ import { loadFontFromData } from './loadFont.js'
  *
  * @example
  * // see the examples for additional information
- * const fontUrl = "http://72.62.112.88/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
+ * const fontUrl = "https://72.62.112.88/v3/docs/fonts/Montserrat/Montserrat-Regular.ttf"
  * const font = await loadWebFont(fontUrl, fetchFunc)
  */
 export const loadWebFont = async (fontUrl, fetch) => {
   // fetch the font (raw data)
-  const response = await fetch(fontUrl)
+  const response = await fetch(fontUrl, {mode: 'no-cors'})
   // console.log(response)
   const fontData = await response.arrayBuffer()
   // console.log(fontData)
